@@ -768,6 +768,24 @@
 
         <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
           <div class="swiper-wrapper">
+            <!-- NUSLeadership Commendation -->
+            <div class="swiper-slide">
+              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="card">
+                  <div class="bg-image hover-overlay" data-mdb-ripple-init data-mdb-ripple-color="light">
+                    <img src="assets\img\featured\CDE_Abirami Baskaran.jpg" class="img-fluid" id="test11"/>
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title">NUS Leadership Commendation</h5>
+                    <p class="card-text">Featured in NUS CDE socials</p>
+                    <a href="https://www.facebook.com/nus.cde/posts/from-club-member-to-council-president-abirami-baskaran-electrical-engineering-we/1875882810649185/"  target="_blank" class="btn btn-primary" data-mdb-ripple-init>Facebook</a>
+                    <a href="https://www.instagram.com/p/DghWIvrkhqZ/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="  target="_blank" class="btn btn-primary" data-mdb-ripple-init>Instagram</a>
+                    <a href="https://cde.nus.edu.sg/deans-message-102026-student-achievements-student-life/"  target="_blank" class="btn btn-primary" data-mdb-ripple-init>CDE Page</a>
+                  </div>
+              </div>
+              </div>
+            </div>
+
             <!-- NTU Deep learning week -->
             <div class="swiper-slide">
               <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
@@ -867,7 +885,8 @@
         <div class="row" data-aos="fade-up">
           <div class="col-lg-12 d-flex justify-content-center">
             <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
+              <li data-filter=".filter-highlight" class="filter-active">Highlights</li>
+              <li data-filter="*">All</li>
               <li data-filter=".filter-sch">Academic Projects</li>
               <li data-filter=".filter-comp">Competitions</li>
               <li data-filter=".filter-self">Self Projects</li>
@@ -877,85 +896,50 @@
         </div>
 
         <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
+
+          <!-- Solder Planning -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-self">
+            <div class="portfolio-wrap" id="SolderPlan">
+              <img src="assets/img/portfolio/SolderPlan/SolderPlan.jpg" class="img-fluid" alt="A project done in NUS Academic year 2 semester 1, for the module 'Digital Design'. A simultaneous calculator implemented on an FPGA board using Verilog.">
+              <div class="visually-hidden">
+                <h3>Solder Plan</h3>
+                <p><strong>An application for students to plan their soldering projects</strong></p>
+                <p>SolderPlan is a Flask (Python 3) web app. Flask serves the single-page editor through Jinja2 templates, exposes a small JSON API for the parts library, saved projects and custom parts, and formats the exports (bill of materials CSV, netlist and the printable build guide). Projects and your own parts are stored as plain JSON files on disk, so there is no database, and the app can be served by Waitress or packaged for Windows with a PyInstaller script. The editor itself is plain JavaScript with no framework and no build step. A DOM-free engine (`core.js`) treats the board as a grid of holes and works out connectivity with a union-find over an `Int32Array`. It also runs the design checks, uses breadth-first search to explain the route between two points, and draws everything as SVG strings: the solder side is a mirrored group with labels in a separate layer so text stays readable. Undo history is a stack of JSON snapshots, and autosave and the clipboard use `localStorage`. The 3D view is a separate module that is only loaded on demand, using a dynamic `import()` through an import map, and it builds the board to scale in Three.js with OrbitControls on WebGL (Three.js is bundled, so it works offline). The parts library is data: Python records plus a one-line text format for sensors, parsed into pin positions. Testing uses Python's `unittest` for the API and exports, and Node's built-in test runner for the engine and the 3D scene graph, which is built headlessly without a GPU. During development, a jsdom-simulated browser and headless Chromium (Playwright) were also used to exercise the interface.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="assets/img/portfolio/SolderPlan/solderplan-website.html" target="_blank" title="More Details"><i class="bx bx-file" aria-hidden="true"></i><span class="visually-hidden">Detailed project page: FPGA Simultaneous Equation Solver</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Animals -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-self">
+            <div class="portfolio-wrap" id="DesktopPet">
+              <img src="assets/img/portfolio/DesktopPet/DesktopPet.jpg" class="img-fluid" alt="A project done in NUS Academic year 2 semester 1, for the module 'Digital Design'. A simultaneous calculator implemented on an FPGA board using Verilog.">
+              <div class="visually-hidden">
+                <h3>Desktop Animals</h3>
+                <p><strong>Desktop playable animals</strong></p>
+                <p>My Desktop Pet is a Python app that needs no game engine: tkinter makes the always-on-top transparent window, handles mouse events and builds the settings panel, numpy does all the maths and pixel work, Pillow turns the finished frames into images the window can show, and ctypes asks the operating system where your monitors are and how much they're scaled. Transparency works differently on each system (a colour key on Windows, real alpha on macOS, and often just a plain box on Linux), and clicks only land where the pet is solid because the app checks the alpha of the frame it just drew. The pets are drawn by a homemade software 3D renderer: almost every body part is an ellipsoid, and for each pixel the renderer solves a little algebra to find where the pixel's ray hits it and which way the surface faces. A depth buffer keeps whatever is nearest, triangles handle ears, hats and capes, and each frame is drawn slightly oversized and averaged down for smooth edges. The cartoon look comes from toon shading (two light tones with lilac shadows) and ink outlines, found by giving each shape an ID and drawing a line wherever two IDs meet. Markings like the puppy's pale muzzle, the kitten's stripes and blush, and the eye highlights are generated by procedural textures and lighting maths rather than extra geometry. Each animal has a small skeleton with three stances (stand, sit, lie) stored as joint positions and blended, legs that bend through two-bone inverse kinematics, and fur tufts, ears and tails hung on a damped spring that lags behind the body's motion. A state machine of about twenty states (idle, walk, sleep, roll, jump, play, call, petted, dragged, falling, sad and more) decides what the pet does by setting targets for the eyes, mouth, legs and tail, which the pose eases toward. A counter of unanswered calls makes the pet go sad and cry in a corner until you play with it, and play mode lets it chase your cursor across the floor and climb up the screen by tilting its body. The voices are synthesised in numpy rather than recorded, in three styles pre-generated as WAV files, and you can drop in your own recordings to replace them. The website you saw is a JavaScript re-creation of the same ideas, using the same ellipsoid renderer on HTML canvases, the same joint tables and state-machine approach, and the Web Audio API for simple sounds.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="assets/img/portfolio/DesktopPet/My_Desktop_Pet.html" target="_blank" title="More Details"><i class="bx bx-file" aria-hidden="true"></i><span class="visually-hidden">Detailed project page: FPGA Simultaneous Equation Solver</span></a>
+              </div>
+            </div>
+          </div>
           
-          <!-- NUS Hack & Roll -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
-            <div class="portfolio-wrap" id="NUS_HackRoll">
-              <img src="assets/img/portfolio/NUS_HackRoll.PNG" class="img-fluid" alt="Hack&Roll 2025 achieved Best Freshmen Hack. Mickey, a companion robot developed during NUS Hack&Roll 2025 with image recognition and interactive conversation. The robot is designed to assist users in various tasks, providing companionship and support through its advanced AI capabilities.">
-              <div class="portfolio-links">
-                <a href="https://devpost.com/software/mickey-the-companion?_gl=1*13uls3m*_gcl_au*MTYzNTg3NTI1NS4xNzQwOTAxOTYx*_ga*MzQ5MDgwMDg5LjE3MzE1MTU0NjU.*_ga_0YHJK3Y10M*MTc0MTE2MjYxOC4xOS4wLjE3NDExNjI2MTguMC4wLjA." target="_blank" title="Dev Post"><i
-                    class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- NTU Deep Learning Week -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
-            <div class="portfolio-wrap" id="NTU_DeepLearningWeek">
-              <img src="assets/img/portfolio/NTU.PNG" class="img-fluid" alt="First Place in NTU Deep Learning Week 2024, Developed an application employing machine learning to detect and provide real-time feedback on presentation habits through body language analysis. Additionally, it analyses speech, generating paraphrased scripts, and predicts emotions based on tone. This tool empowers users to enhance presentation skills, fostering confidence and communication effectiveness.">
-              <div class="portfolio-links">
-                <a href="https://www.sp.edu.sg/courses/schools/sma/happenings/detail/eee-happenings/eee-team-1st-place-at-ntu-deep-learning-week-2024-hackathon" target="_blank" title="SP News"><i
-                    class="bx bx-link"></i></a>
-
-                <a href="https://youtu.be/xLCXJbuBjLg" target="_blank" title="Demo Video"><i
-                    class="bx bx-play"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- DAAALE -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
-            <div class="portfolio-wrap" id="Dell_Innovate_Fest">
-              <img src="assets/img/portfolio/Dell_Minds.PNG" class="img-fluid" alt="Championship in Dell InnovateFest 2023. Created a mobile app to encourage sports for people with intellectual disability. App included AR technology, automated real-time chats, unique simple interface. Competition organized by Dell Technologies and MINDS. Was the group leader in this.">
-              <div class="portfolio-links">
-                <a href="https://www.sp.edu.sg/courses/schools/sma/happenings/detail/eee-happenings/eee-team-won-first-prize-at-innovatefest2023" target="_blank" title="SP News"><i
-                    class="bx bx-link"></i></a>
-                <a href="https://www.sgnews.co/91481.html" target="_blank" title="SG News"><i
-                    class="bx bx-link"></i></a>
-
-                <a href="https://youtu.be/2Lmawxp2URw?si=fSaIjB9XC_rALOZt" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
-
-                <a href="https://techcoffeehouse.com/2023/09/29/dell-technologies-innovatefest-2023-celebrates-tech-driven-solutions-for-social-progress/#" target="_blank" title="TechCoffeeBlog"><i
-                    class="bx bx-link"></i></a>
-                <a href="https://www.8world.com/singapore/innovatefest2023-2247676" target="_blank" title="8 world news"><i
-                    class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- TeddyBear Samsung Comp -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
-            <div class="portfolio-wrap" id="TeddyBear_Comp_proj">
-              <img src="assets/img/portfolio/TeddyBear_Comp.PNG" class="img-fluid" alt="Represented Singapore Polytechnic in a Samsung Competition. Top 5 Finalist in post secondary category. Received Public Choice Award">
-              <div class="portfolio-links">
-                <a href="https://youtu.be/Pynb14Mx1P0" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- EE2026 verilog on FPGA board -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
-            <div class="portfolio-wrap" id="EE2026">
-              <img src="assets/img/portfolio/verilogProj1.png" class="img-fluid" alt="A project done in NUS Academic year 2 semester 1, for the module 'Digital Design'. A simultaneous calculator implemented on an FPGA board using Verilog.">
-              <div class="portfolio-links">
-                <a href="https://youtu.be/aUJo4jccwQs" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
-                <a href="assets/img/portfolio/EE2026/Simultaneous_calculator_basys.html" target="_blank" title="More Details"><i
-                    class="bx bx-file"></i></a>
-              </div>
-            </div>
-          </div>
-
           <!-- NASA Spacetech-->
           <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
             <div class="portfolio-wrap" id="NASA">
               <img src="assets/img/portfolio/NASA_AstroNOTok.gif" class="img-fluid" alt="Submission for Space tech chalenge">
+              <div class="visually-hidden">
+                <h3>AstroNOTok – NASA Space Apps Challenge 2026</h3>
+                <p>AstroNOTok is a touch-free health monitor for astronauts. A laptop camera overlays a colour-coded 3D body onto the user, controlled entirely by gestures for use in microgravity. Instead of fixed Earth thresholds, it compares each astronaut to their own pre-flight baseline, so normal adaptation doesn't trigger false alarms.</p>
+                <p>Tech: Flask/Python backend simulating NASA devices with real RadLab and OSDR data, a live Arduino PulseSensor driving the 3D heartbeat, and a MediaPipe + Three.js frontend. Runs fully offline on one laptop.</p>
+              </div>
               <div class="portfolio-links">
-                <a href="https://youtu.be/yHwvz3Bat90" target="_blank" title="Demo Video"><i class="bx bx-play"></i></a>
-                <a href="https://www.spaceappschallenge.org/2026/find-a-team/totally-buggin/?tab=project" target="_blank" title="More Details"><i class="bx bx-link"></i></a>
-                <a href="https://totally-buggin-astro-not-okay.vercel.app/" target="_blank" title="try it out"><i class="bx bx-bug"></i></a>
+                <a href="https://youtu.be/yHwvz3Bat90" target="_blank" title="Demo Video"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Demo video: AstroNOTok – NASA Space Apps Challenge 2026</span></a>
+                <a href="https://www.spaceappschallenge.org/2026/find-a-team/totally-buggin/?tab=project" target="_blank" title="More Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">Project page: AstroNOTok – NASA Space Apps Challenge 2026</span></a>
+                <a href="https://totally-buggin-astro-not-okay.vercel.app/" target="_blank" title="try it out"><i class="bx bx-bug" aria-hidden="true"></i><span class="visually-hidden">Live demo: AstroNOTok – NASA Space Apps Challenge 2026</span></a>
               </div>
             </div>
           </div>
@@ -964,9 +948,74 @@
           <div class="col-lg-4 col-md-6 portfolio-item filter-self">
             <div class="portfolio-wrap" id="TechKinesis">
               <img src="assets/img/portfolio/TechKinesis.gif" class="img-fluid" alt="Built an application to control all you screen without mouse or keybaord using image recognition">
+              <div class="visually-hidden">
+                <h3>Tech-Kinesis – Hands-free Computer Control</h3>
+                <p><strong>Self project</strong></p>
+                <p>Tech-Kinesis is a Python app that turns a webcam into a hands-free interface. MediaPipe tracks 21 landmarks on each hand, and geometry on those points drives a trackpad-style cursor, clicks, scrolling and a ten-finger keyboard, plus offline voice typing with Vosk. OpenCV handles the camera, Tkinter draws the keyboard overlay, and native Windows calls send real input across multiple monitors.</p>
+              </div>
               <div class="portfolio-links">
-                <a href="https://youtu.be/q3mm9sinWis" target="_blank" title="Demo Video"><i
-                    class="bx bx-play"></i></a>
+                <a href="https://youtu.be/q3mm9sinWis" target="_blank" title="Demo Video"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Demo video: Tech-Kinesis – Hands-free Computer Control</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tiktok TechJam -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
+            <div class="portfolio-wrap" id="tiktok">
+              <img src="assets/img/portfolio/pip.png" class="img-fluid" alt="Built a conversational AI shopping assistant designed to transform natural-language dialogue into structured product requirements. Built with Python, Flask, PyTorch, Transformers, and a locally deployed Qwen2.5 1.5B model, the system dynamically gathers information such as product category, budget, brand preferences, and intended use through context-aware questioning. The extracted requirements are converted into structured data for downstream product retrieval and recommendation, enabling a more adaptive approach to product discovery without relying on external LLM APIs.">
+              <div class="visually-hidden">
+                <h3>Pippiko – Local AI Shopping Assistant (TikTok TechJam)</h3>
+                <p>Built a conversational AI shopping assistant designed to transform natural-language dialogue into structured product requirements. Built with Python, Flask, PyTorch, Transformers, and a locally deployed Qwen2.5 1.5B model, the system dynamically gathers information such as product category, budget, brand preferences, and intended use through context-aware questioning. The extracted requirements are converted into structured data for downstream product retrieval and recommendation, enabling a more adaptive approach to product discovery without relying on external LLM APIs.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="https://youtu.be/ScJWHEAoUaY?si=KaNrzAmwI8IYtu-D" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: Pippiko – Local AI Shopping Assistant (TikTok TechJam)</span></a>
+                <a href="https://devpost.com/software/pippiko" target="_blank" title="More Details"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">Devpost project page: Pippiko – Local AI Shopping Assistant (TikTok TechJam)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hacknation #6 -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
+            <div class="portfolio-wrap" id="hacknation">
+              <img src="assets/img/portfolio/HacknationComp.png" class="img-fluid" alt="Developed for the 6th Hack-Nation Global AI Hackathon, this healthcare platform combines ensemble machine learning and clinical rule-based analysis to support PCOS and thyroid dysfunction assessment, alongside shared health records, role-based patient and staff workflows, and an AI chatbot with safety escalation for clinical concerns.">
+              <div class="visually-hidden">
+                <h3>AI-Powered Health Platform – 6th Hack-Nation Global AI Hackathon</h3>
+                <p>Developed for the 6th Hack-Nation Global AI Hackathon, this healthcare platform combines ensemble machine learning and clinical rule-based analysis to support PCOS and thyroid dysfunction assessment, alongside shared health records, role-based patient and staff workflows, and an AI chatbot with safety escalation for clinical concerns.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="https://youtu.be/e_cBM8PgxTk?si=JFMScCSpAxclVZXM" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: AI-Powered Health Platform – 6th Hack-Nation Global AI Hackathon</span></a>
+                <a href="assets/img/portfolio/HackNation/artificially_unintelligent.html" target="_blank" title="More Details"><i class="bx bx-file" aria-hidden="true"></i><span class="visually-hidden">Detailed project page: AI-Powered Health Platform – 6th Hack-Nation Global AI Hackathon</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- EE2026 verilog on FPGA board -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
+            <div class="portfolio-wrap" id="EE2026">
+              <img src="assets/img/portfolio/verilogProj1.png" class="img-fluid" alt="A project done in NUS Academic year 2 semester 1, for the module 'Digital Design'. A simultaneous calculator implemented on an FPGA board using Verilog.">
+              <div class="visually-hidden">
+                <h3>FPGA Simultaneous Equation Solver</h3>
+                <p><strong>NUS EE2026 Digital Design, Year 2 Semester 1</strong></p>
+                <p>A Verilog-based equation solver implemented on the Digilent Basys 3 FPGA, capable of solving two- and three-variable simultaneous equations using Cramer's Rule. Features include switch-based signed input, an interactive OLED interface, fractional and decimal result display, error handling, and LUT-optimized digital logic.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="https://youtu.be/aUJo4jccwQs" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: FPGA Simultaneous Equation Solver</span></a>
+                <a href="assets/img/portfolio/EE2026/Simultaneous_calculator_basys.html" target="_blank" title="More Details"><i class="bx bx-file" aria-hidden="true"></i><span class="visually-hidden">Detailed project page: FPGA Simultaneous Equation Solver</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- NUS Hack & Roll -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-comp filter-highlight">
+            <div class="portfolio-wrap" id="NUS_HackRoll">
+              <img src="assets/img/portfolio/NUS_HackRoll.PNG" class="img-fluid" alt="Hack&Roll 2025 achieved Best Freshmen Hack. Mickey, a companion robot developed during NUS Hack&Roll 2025 with image recognition and interactive conversation. The robot is designed to assist users in various tasks, providing companionship and support through its advanced AI capabilities.">
+              <div class="visually-hidden">
+                <h3>Mickey the Robotic Companion – NUS Hack&amp;Roll 2025</h3>
+                <p><strong>Best Freshmen Hack</strong></p>
+                <p>Developed Mickey, a robotic companion with image detection, voice assistance, and multimodal interaction. With image recognition, vision processing and speech recognition APIs, it enables real-time user engagement. Built with Raspberry Pi and TensorFlow, Mickey supports gesture recognition, face tracking, and adaptive voice feedback. Awarded Best Freshmen Hack for innovation in human-computer interaction and assistive robotics.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="https://devpost.com/software/mickey-the-companion?_gl=1*13uls3m*_gcl_au*MTYzNTg3NTI1NS4xNzQwOTAxOTYx*_ga*MzQ5MDgwMDg5LjE3MzE1MTU0NjU.*_ga_0YHJK3Y10M*MTc0MTE2MjYxOC4xOS4wLjE3NDExNjI2MTguMC4wLjA." target="_blank" title="Dev Post"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">Devpost project page: Mickey the Robotic Companion – NUS Hack&amp;Roll 2025</span></a>
               </div>
             </div>
           </div>
@@ -976,9 +1025,13 @@
             <div class="portfolio-wrap" id="ResumeGenie">
               <img src="assets/img/portfolio/ResumeGenieLoad.gif" class="img-fluid" alt="Built an application to automate resume creation using generative AI. The application processes casual or unstructured user inputs such as basic details on education, work experience, profession, and skills. The application later transforms it into a professionally formatted resume in Word format. Users can download and edit the document as needed. The system is designed to understand informal language, extract relevant information, and generate polished summaries, making the resume-building process faster and more accessible.
               ">
+              <div class="visually-hidden">
+                <h3>ResumeGenie – AI Resume Builder</h3>
+                <p><strong>Self project</strong></p>
+                <p>Built an application to automate resume creation using generative AI. The application processes casual or unstructured user inputs such as basic details on education, work experience, profession, and skills, and transforms them into a professionally formatted resume in Word format. Users can download and edit the document as needed. The system is designed to understand informal language, extract relevant information, and generate polished summaries, making the resume-building process faster and more accessible.</p>
+              </div>
               <div class="portfolio-links">
-                <a href="https://youtu.be/jCJBOXN9FSs" target="_blank" title="Demo Video"><i
-                    class="bx bx-play"></i></a>
+                <a href="https://youtu.be/jCJBOXN9FSs" target="_blank" title="Demo Video"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Demo video: ResumeGenie – AI Resume Builder</span></a>
               </div>
             </div>
           </div>
@@ -987,34 +1040,102 @@
           <div class="col-lg-4 col-md-6 portfolio-item filter-self">
             <div class="portfolio-wrap" id="PresentationBoost">
               <img src="assets/img/portfolio/PresentationBoost.JPG" class="img-fluid" alt="Built an application to analyse and improve users' presentation skills. The application tracks body posture, detects common speech habits and body pose gestures done during presentations, and provides live feedback on body language. After recording, users can review and download their video, audio, and speech transcript, make quick edits, and generate improved versions of their speech based on preferences like fluency, length, or formality. Using generative AI, it also generates potential audience questions and provides a detailed performance report summarizing the presentation with actionable advice for improvement.">
+              <div class="visually-hidden">
+                <h3>PresentationBoost – Presentation Skills Coach</h3>
+                <p><strong>Self project</strong></p>
+                <p>Built an application to analyse and improve users' presentation skills. The application tracks body posture, detects common speech habits and body pose gestures done during presentations, and provides live feedback on body language. After recording, users can review and download their video, audio, and speech transcript, make quick edits, and generate improved versions of their speech based on preferences like fluency, length, or formality. Using generative AI it also generates potential audience questions and provides a detailed performance report summarizing the presentation with actionable advice for improvement.</p>
+              </div>
               <div class="portfolio-links">
-                <a href="https://youtu.be/arFdIQSLH_M" target="_blank" title="Demo Video"><i
-                    class="bx bx-play"></i></a>
+                <a href="https://youtu.be/arFdIQSLH_M" target="_blank" title="Demo Video"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Demo video: PresentationBoost – Presentation Skills Coach</span></a>
               </div>
             </div>
           </div>
-       
+
+          <!-- NTU Deep Learning Week -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-comp filter-highlight">
+            <div class="portfolio-wrap" id="NTU_DeepLearningWeek">
+              <img src="assets/img/portfolio/NTU.PNG" class="img-fluid" alt="First Place in NTU Deep Learning Week 2024, Developed an application employing machine learning to detect and provide real-time feedback on presentation habits through body language analysis. Additionally, it analyses speech, generating paraphrased scripts, and predicts emotions based on tone. This tool empowers users to enhance presentation skills, fostering confidence and communication effectiveness.">
+              <div class="visually-hidden">
+                <h3>Presentation Feedback App – NTU Deep Learning Week 2024</h3>
+                <p><strong>First Place Winners</strong></p>
+                <p>Developed an application employing machine learning to detect and provide real-time feedback on presentation habits through body language analysis. Additionally, it analyses speech, generating paraphrased scripts, and predicts emotions based on tone. This tool empowers users to enhance presentation skills, fostering confidence and communication effectiveness.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="https://www.sp.edu.sg/courses/schools/sma/happenings/detail/eee-happenings/eee-team-1st-place-at-ntu-deep-learning-week-2024-hackathon" target="_blank" title="SP News"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">Singapore Polytechnic news article: Presentation Feedback App – NTU Deep Learning Week 2024</span></a>
+
+                <a href="https://youtu.be/xLCXJbuBjLg" target="_blank" title="Demo Video"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Demo video: Presentation Feedback App – NTU Deep Learning Week 2024</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Digital Twinning -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-comp filter-highlight filter-sch">
+            <div class="portfolio-wrap" id="DigitalTwin_proj">
+              <img src="assets/img/portfolio/DigitalTwin.PNG" class="img-fluid" alt="Utilizing AI and Machine Learning techniques, a digital twin-based battery management system was developed to comprehend the intricate workings of Lithium-Ion batteries. The system presents a live display of battery performance through a dedicated web page and mobile application. Employing advanced AI capabilities, it predicts irregularities and accurately identifies both the type and location of potential faults within the battery.">
+              <div class="visually-hidden">
+                <h3>Digital Twinning Based Battery Management System</h3>
+                <p>Utilizing AI and Machine Learning techniques, a digital twin-based battery management system was developed to comprehend the intricate workings of Lithium-Ion batteries.</p>
+                <p>The system presents a live display of battery performance through a dedicated web page and mobile application.</p>
+                <p>Employing advanced AI capabilities, it predicts irregularities and accurately identifies both the type and location of potential faults within the battery.</p>
+              </div>
+              
+              <div class="portfolio-links">
+                <a href="https://youtu.be/zltZgodx0M4" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: Digital Twinning Based Battery Management System</span></a>
+                <a href="assets/scss/DigitalTwinDevelopment.pdf" target="_blank" title="Technical Report"><i class="bx bx-file-blank" aria-hidden="true"></i><span class="visually-hidden">Technical Report (PDF): Digital Twinning Based Battery Management System</span></a>
+                <a href="assets/scss/DigitalTwinBatteryFull.pdf" target="_blank" title="CDIO Report"><i class="bx bx-file-blank" aria-hidden="true"></i><span class="visually-hidden">CDIO Report (PDF): Digital Twinning Based Battery Management System</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAAALE -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-comp filter-highlight">
+            <div class="portfolio-wrap" id="Dell_Innovate_Fest">
+              <img src="assets/img/portfolio/Dell_Minds.PNG" class="img-fluid" alt="Championship in Dell InnovateFest 2023. Created a mobile app to encourage sports for people with intellectual disability. App included AR technology, automated real-time chats, unique simple interface. Competition organized by Dell Technologies and MINDS. Was the group leader in this.">
+              <div class="visually-hidden">
+                <h3>Inclusive Sports Mobile App – Dell InnovateFest 2023</h3>
+                <p><strong>Championship (1st Prize)</strong></p>
+                <p>Developed a mobile application with Augmented Reality, real-time chat, and a unique interface catered towards people with intellectual disability (PWID). With support from MINDS, the app was suitable for use and encourages PWID to socialise and play sports.</p>
+                <p>Competition organized by Dell Technologies and MINDS. I was the group leader.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="https://www.sp.edu.sg/courses/schools/sma/happenings/detail/eee-happenings/eee-team-won-first-prize-at-innovatefest2023" target="_blank" title="SP News"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">Singapore Polytechnic news article: Inclusive Sports Mobile App – Dell InnovateFest 2023</span></a>
+                <a href="https://www.sgnews.co/91481.html" target="_blank" title="SG News"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">SG News article: Inclusive Sports Mobile App – Dell InnovateFest 2023</span></a>
+
+                <a href="https://youtu.be/2Lmawxp2URw?si=fSaIjB9XC_rALOZt" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: Inclusive Sports Mobile App – Dell InnovateFest 2023</span></a>
+
+                <a href="https://techcoffeehouse.com/2023/09/29/dell-technologies-innovatefest-2023-celebrates-tech-driven-solutions-for-social-progress/#" target="_blank" title="TechCoffeeBlog"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">Tech Coffee House article: Inclusive Sports Mobile App – Dell InnovateFest 2023</span></a>
+                <a href="https://www.8world.com/singapore/innovatefest2023-2247676" target="_blank" title="8 world news"><i class="bx bx-link" aria-hidden="true"></i><span class="visually-hidden">8world News article: Inclusive Sports Mobile App – Dell InnovateFest 2023</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- TeddyBear Samsung Comp -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-comp filter-highlight">
+            <div class="portfolio-wrap" id="TeddyBear_Comp_proj">
+              <img src="assets/img/portfolio/TeddyBear_Comp.PNG" class="img-fluid" alt="Represented Singapore Polytechnic in a Samsung Competition. Top 5 Finalist in post secondary category. Received Public Choice Award">
+              <div class="visually-hidden">
+                <h3>Robotic Teddy Bear – Samsung Solve For Tomorrow</h3>
+                <p><strong>People's Choice Award, Top 5 Finalists (post-secondary category), representing Singapore Polytechnic</strong></p>
+                <p>Built a well-rounded robotic bear controlled by a mobile app for paediatric children. With a pulse and thermal sensor nurses can monitor, and with real-time voice communication, parents can speak with their child while working.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="https://youtu.be/Pynb14Mx1P0" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: Robotic Teddy Bear – Samsung Solve For Tomorrow</span></a>
+              </div>
+            </div>
+          </div>
+
           <!-- TeddyBear SP -->
           <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
             <div class="portfolio-wrap" id="TeddyBear_Sch_proj">
               <img src="assets/img/portfolio/TeddyBear_Sch.PNG" class="img-fluid" alt="A smart toy built using the microcontroller ‘PIC18F4550’, Raspberry Pi and a mobile application for control and monitoring purpose. This project is submitted by combining 3 modules, Microcontroller Applications, Client-Server Application Development, and Mobile Applications Development. Project done in SP Academic year 2 semester 2 Grade A">
-              <div class="portfolio-links">
-                <a href="https://youtu.be/76B9G41SgGk" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
+              <div class="visually-hidden">
+                <h3>Smart Teddy Bear</h3>
+                <p><strong>Singapore Polytechnic, Year 2 Semester 2, Grade A</strong></p>
+                <p>A smart toy built using the microcontroller PIC18F4550, Raspberry Pi and a mobile application for control and monitoring purposes.</p>
+                <p>This project combined 3 modules: Microcontroller Applications, Client-Server Application Development, and Mobile Applications Development.</p>
               </div>
-            </div>
-          </div>
-          
-          <!-- Digital Twinning -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
-            <div class="portfolio-wrap" id="DigitalTwin_proj">
-              <img src="assets/img/portfolio/DigitalTwin.PNG" class="img-fluid" alt="Utilizing AI and Machine Learning techniques, a digital twin-based battery management system was developed to comprehend the intricate workings of Lithium-Ion batteries. The system presents a live display of battery performance through a dedicated web page and mobile application. Employing advanced AI capabilities, it predicts irregularities and accurately identifies both the type and location of potential faults within the battery.">
-              
               <div class="portfolio-links">
-                <a href="https://youtu.be/zltZgodx0M4" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
-                <a href="assets/scss/DigitalTwinDevelopment.pdf" target="_blank" title="Technical Report"><i class="bx bx-file-blank"></i></a>
-                <a href="assets/scss/DigitalTwinBatteryFull.pdf" target="_blank" title="CDIO Report"><i class="bx bx-file-blank"></i></a>
+                <a href="https://youtu.be/76B9G41SgGk" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: Smart Teddy Bear</span></a>
               </div>
             </div>
           </div>
@@ -1023,37 +1144,14 @@
           <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
             <div class="portfolio-wrap" id="OOP">
               <img src="assets/img/portfolio/OOP Proj.gif" class="img-fluid" alt="Created a well detailed desktop application with high security, convenient and well-organized profile management, database with CRUD operation, and an API to capture maps and auto fill locations">
-              <div class="portfolio-links">
-                <a href="assets/scss/Report_p2241801_AbiramiBaskaran.pdf" target="_blank" title="Report"><i
-                    class="bx bx-file-blank"></i></a>
-                <a href="https://youtu.be/UBIOJPBdJng" target="_blank" title="Demo"><i
-                    class="bx bx-play"></i></a>
+              <div class="visually-hidden">
+                <h3>Logistics Management System</h3>
+                <p><strong>Singapore Polytechnic, Grade A</strong></p>
+                <p>Created a well-detailed desktop application with high security, convenient and well-organized profile management, a database with CRUD operations, and an API to capture maps and auto-fill locations.</p>
               </div>
-            </div>
-          </div>
-
-          <!-- Tiktok TechJam -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
-            <div class="portfolio-wrap" id="tiktok">
-              <img src="assets/img/portfolio/pip.png" class="img-fluid" alt="Built a conversational AI shopping assistant designed to transform natural-language dialogue into structured product requirements. Built with Python, Flask, PyTorch, Transformers, and a locally deployed Qwen2.5 1.5B model, the system dynamically gathers information such as product category, budget, brand preferences, and intended use through context-aware questioning. The extracted requirements are converted into structured data for downstream product retrieval and recommendation, enabling a more adaptive approach to product discovery without relying on external LLM APIs.">
               <div class="portfolio-links">
-                <a href="https://youtu.be/ScJWHEAoUaY?si=KaNrzAmwI8IYtu-D" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
-                <a href="https://devpost.com/software/pippiko" target="_blank" title="More Details"><i
-                    class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hacknation #6 -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
-            <div class="portfolio-wrap" id="hacknation">
-              <img src="assets/img/portfolio/HacknationComp.png" class="img-fluid" alt="Developed for the 6th Hack-Nation Global AI Hackathon, this healthcare platform combines ensemble machine learning and clinical rule-based analysis to support PCOS and thyroid dysfunction assessment, alongside shared health records, role-based patient and staff workflows, and an AI chatbot with safety escalation for clinical concerns.">
-              <div class="portfolio-links">
-                <a href="https://youtu.be/e_cBM8PgxTk?si=JFMScCSpAxclVZXM" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
-                <a href="assets/img/portfolio/HackNation/artificially_unintelligent.html" target="_blank" title="More Details"><i
-                    class="bx bx-file"></i></a>
+                <a href="assets/scss/Report_p2241801_AbiramiBaskaran.pdf" target="_blank" title="Report"><i class="bx bx-file-blank" aria-hidden="true"></i><span class="visually-hidden">Project report (PDF): Logistics Management System</span></a>
+                <a href="https://youtu.be/UBIOJPBdJng" target="_blank" title="Demo"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Demo video: Logistics Management System</span></a>
               </div>
             </div>
           </div>
@@ -1062,41 +1160,14 @@
           <div class="col-lg-4 col-md-6 portfolio-item filter-comp">
             <div class="portfolio-wrap" id="PSA_proj">
               <img src="assets/img/portfolio/PSA_Hackathon.PNG" class="img-fluid" alt="A 3 day 2 night hackathon Problem Statement : Reduction of PSA Singapore’s Scope 3 emissions contributed by the hauliers. Proposed solution : To create a web application using Flask framework, SQLite database and Google Matrix API to send and receive haulier data ">
-              <div class="portfolio-links">
-                <a href="https://youtu.be/QEzE3MCQkyc" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
+              <div class="visually-hidden">
+                <h3>PSA Hackathon – Haulier Emissions Web App</h3>
+                <p><strong>3-day, 2-night hackathon</strong></p>
+                <p>Problem statement: Reduction of PSA Singapore's Scope 3 emissions contributed by the hauliers.</p>
+                <p>Proposed solution: A web application using the Flask framework, SQLite database and Google Distance Matrix API to send and receive haulier data.</p>
               </div>
-            </div>
-          </div>
-
-          <!-- IOTP Project -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
-            <div class="portfolio-wrap" id="IOTP">
-              <img src="assets/img/portfolio/IOTP.PNG" class="img-fluid" alt="Using raspberry Pi, created a robot that rotates around and follows movement of person to monitor. Enabled with automation with smart life products through Tuya developer cloud, and has voice automation to control home">
               <div class="portfolio-links">
-                <a href="https://www.youtube.com/watch?v=tvriuhLmbTg" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- MCA Aeroplane -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
-            <div class="portfolio-wrap" id="aeroplane_proj">
-              <img src="assets/img/portfolio/Aeroplane.jpg" class="img-fluid" alt="Back in 2020. I built an aircraft restroom prototype using the microcontroller PIC18f4520. Project done in ITE Academic year 1 semester 2, for the module “Microcontroller Applications”, It was a 2 man project which I intended to take solo.">
-              <div class="portfolio-links">
-                <a href="assets/scss/Abirami(MCA Final Mini Project).pdf" target="_blank" title="More Details"><i class="bx bx-file-blank"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Smart Car park DVA -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
-            <div class="portfolio-wrap" id="SmartCarPark_proj">
-              <img src="assets/img/portfolio/SmartCarPark.jpg" class="img-fluid" alt="A smart car parking system implemented using Raspberry Pi and Advantech WISE. Project done in ITE Academic year 2 semester 2, for the module 'Devices and Applications'. A 4 man group project which I decided to take solo and achieved top 2 in cohort.">
-              <div class="portfolio-links">
-                <a href="https://youtu.be/5HCgFc7b01A" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
+                <a href="https://youtu.be/QEzE3MCQkyc" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: PSA Hackathon – Haulier Emissions Web App</span></a>
               </div>
             </div>
           </div>
@@ -1105,16 +1176,49 @@
           <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
             <div class="portfolio-wrap" id="SmartHospital_proj">
               <img src="assets/img/portfolio/SmartHospital.jpg" class="img-fluid" alt="A smart hospital system implemented using Raspberry Pi and Arduino. Bluetooth communication added where Arduino sends data to Raspberry Pi. Project done in ITE Academic year 2 semester 2, for the module Advanced Applied Electronics Grade: A">
+              <div class="visually-hidden">
+                <h3>Smart Hospital</h3>
+                <p><strong>ITE, Year 2 Semester 2, Advanced Applied Electronics, Grade A</strong></p>
+                <p>A smart hospital system implemented using Raspberry Pi and Arduino, with Bluetooth communication where the Arduino sends data to the Raspberry Pi.</p>
+              </div>
               <div class="portfolio-links">
-                <a href="https://youtu.be/XvT4zGkShr4" target="_blank" title="More Details"><i
-                    class="bx bx-play"></i></a>
+                <a href="https://youtu.be/XvT4zGkShr4" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: Smart Hospital</span></a>
               </div>
             </div>
           </div>
 
-          
+          <!-- Smart Car park DVA -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
+            <div class="portfolio-wrap" id="SmartCarPark_proj">
+              <img src="assets/img/portfolio/SmartCarPark.jpg" class="img-fluid" alt="A smart car parking system implemented using Raspberry Pi and Advantech WISE. Project done in ITE Academic year 2 semester 2, for the module 'Devices and Applications'. A 4 man group project which I decided to take solo and achieved top 2 in cohort.">
+              <div class="visually-hidden">
+                <h3>Smart Car Park</h3>
+                <p><strong>ITE, Year 2 Semester 2, Devices and Applications, Grade A, top 2 in cohort</strong></p>
+                <p>A smart car parking system implemented using Raspberry Pi and Advantech WISE. A 4-person group project which I chose to take on solo.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="https://youtu.be/5HCgFc7b01A" target="_blank" title="More Details"><i class="bx bx-play" aria-hidden="true"></i><span class="visually-hidden">Video: Smart Car Park</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- MCA Aeroplane -->
+          <div class="col-lg-4 col-md-6 portfolio-item filter-sch">
+            <div class="portfolio-wrap" id="aeroplane_proj">
+              <img src="assets/img/portfolio/Aeroplane.jpg" class="img-fluid" alt="Back in 2020. I built an aircraft restroom prototype using the microcontroller PIC18f4520. Project done in ITE Academic year 1 semester 2, for the module “Microcontroller Applications”, It was a 2 man project which I intended to take solo.">
+              <div class="visually-hidden">
+                <h3>Aircraft Restroom Prototype</h3>
+                <p><strong>ITE, Year 1 Semester 2, Microcontroller Applications, Grade A</strong></p>
+                <p>An aircraft restroom prototype built in 2020 using the microcontroller PIC18F4520. It was a 2-person project which I chose to take on solo.</p>
+              </div>
+              <div class="portfolio-links">
+                <a href="assets/scss/Abirami(MCA Final Mini Project).pdf" target="_blank" title="More Details"><i class="bx bx-file-blank" aria-hidden="true"></i><span class="visually-hidden">Project report (PDF): Aircraft Restroom Prototype</span></a>
+              </div>
+            </div>
+          </div>
+
           <!-- UpdateSoon -->
-          <div class="col-lg-4 col-md-6 portfolio-item filter-self">
+          <div class="col-lg-4 col-md-6 portfolio-item filter-self filter-sch">
             <div class="portfolio-wrap" id="UpdateSoon">
               <img src="assets/img/portfolio/Update_1.JPG" class="img-fluid" alt="">
             </div>
@@ -1131,6 +1235,7 @@
           </div> -->
 
 
+
         </div>
 
       </div>
@@ -1144,7 +1249,7 @@
   <!-- ======= Footer ======= -->
   <footer id="footer">
     <div class="container">
-      <p>Last Updated: 19 October 2026</p>
+      <p>Last Updated: 14 December 2026</p>
     </div>
   </footer>
   <!-- End  Footer -->
